@@ -39,10 +39,11 @@ Requires Python 3.9+ and a machine with a display (Windows, macOS, Linux).
 
 ## Troubleshooting
 
-- **Black screen (especially on Mac / Apple Silicon):** make sure you're on the
-  latest version of this repo — `main.py` forces an OpenGL 3.3 context via
-  `loadPrcFileData`, which fixes Panda3D's black-window bug on macOS. Also try
-  `pip3 install -U panda3d ursina` to update the engine.
+- **Black screen on Mac (with `version '130' is not supported` in the
+  terminal):** fixed in this repo — `main.py` forces an OpenGL 3.3 context and
+  upgrades Ursina's built-in GLSL shaders from 130/140 to 150, which is what
+  macOS's core profile requires. Make sure you've pulled the latest code:
+  `git pull`. Also run `pip3 install -U panda3d ursina` to update the engine.
 - **`ModuleNotFoundError: No module named 'ursina'`** → run
   `pip3 install -r requirements.txt`.
 - **Mouse feels stuck** → it's locked to the window for camera control on

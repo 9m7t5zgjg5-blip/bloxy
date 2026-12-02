@@ -20,7 +20,18 @@ import os
 from panda3d.core import loadPrcFileData
 loadPrcFileData('', 'gl-version 3 3')
 
+import re
+
 from ursina import *
+from ursina.shaders.unlit_with_fog_shader import unlit_with_fog_shader
+from ursina.shaders.unlit_shader import unlit_shader
+from ursina.shaders.text_shader import text_shader
+
+for _shader in (unlit_with_fog_shader, unlit_shader, text_shader):
+    for _part in ('vertex', 'fragment'):
+        _src = getattr(_shader, _part)
+        _src = re.sub(r'^\s*#version\s+1[34]0', '#version 150', _src)
+        setattr(_shader, _part, _src)
 
 app = Ursina(title='Blox Obby', borderless=False,
              window_type=os.environ.get('URSINA_WINDOW_TYPE', 'onscreen'))
