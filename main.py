@@ -340,6 +340,24 @@ def input(key):
         application.quit()
 
 
+if os.environ.get('BLOX_DEBUG'):
+    from panda3d.core import Filename
+
+    def _debug_report():
+        base = application.base
+        gsg = base.win.gsg
+        print('DEBUG renderer:', gsg.getRendererName() if gsg else 'NO GSG')
+        print('DEBUG GL version:', gsg.getRendererVersion() if gsg else 'NO GSG')
+        print('DEBUG window active:', base.win.is_active())
+        print('DEBUG window size:', base.win.getProperties().getXSize(),
+              'x', base.win.getProperties().getYSize())
+        out = Filename.from_os_specific(
+            os.path.join(os.path.dirname(os.path.abspath(__file__)), 'debug_screenshot.png'))
+        print('DEBUG screenshot saved:', base.win.saveScreenshot(out), '->', out)
+
+    invoke(_debug_report, delay=3)
+
+
 if os.environ.get('BLOX_SMOKE_TEST'):
     held_keys['w'] = 1
     for _ in range(30):
