@@ -37,6 +37,17 @@ Requires Python 3.9+ and a machine with a display (Windows, macOS, Linux).
 - Orange blocks are lava. Touch them and you restart at your last checkpoint.
 - Ride the orange moving platform to cross the big gap.
 
+## Troubleshooting
+
+- **Black screen (especially on Mac / Apple Silicon):** make sure you're on the
+  latest version of this repo — `main.py` forces an OpenGL 3.3 context via
+  `loadPrcFileData`, which fixes Panda3D's black-window bug on macOS. Also try
+  `pip3 install -U panda3d ursina` to update the engine.
+- **`ModuleNotFoundError: No module named 'ursina'`** → run
+  `pip3 install -r requirements.txt`.
+- **Mouse feels stuck** → it's locked to the window for camera control on
+  purpose; press `Esc` to quit and release it.
+
 ## Tweaking the game
 
 Open `main.py` — everything is in one file on purpose:

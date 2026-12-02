@@ -17,6 +17,9 @@ Reach the golden platform at the top. Avoid the lava!
 import math
 import os
 
+from panda3d.core import loadPrcFileData
+loadPrcFileData('', 'gl-version 3 3')
+
 from ursina import *
 
 app = Ursina(title='Blox Obby', borderless=False,
